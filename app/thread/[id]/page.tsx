@@ -62,6 +62,8 @@ function ThreadPage({ paramsPromise }: { paramsPromise: Promise<{ id: string }> 
         content: content,
         role: 'anon',
       });
+    
+    localStorage.setItem('userName',name)
 
     if (error) {
       console.error('投稿エラー:', error);
@@ -115,13 +117,17 @@ function ThreadPage({ paramsPromise }: { paramsPromise: Promise<{ id: string }> 
     init();
   }, [id, supabase, fetchPosts]);
 
+  useEffect(()=>{
+    setName(localStorage.getItem('userName') || '名無し')
+  },[])
+
   return (
     <div>
       <h1 className="m-3 text-2xl">{title}</h1>
       {posts.map((post) => (
         <div
           key={post.id}
-          className={`m-1 p-1 ${post.role === 'GM' ? "bg-red-300" : "bg-slate-100"}`}
+          className={`m-1 p-1 ${post.role === 'GM' ? "bg-red-100" : "bg-slate-100"}`}
         >
           <p className="text-green-700">{post.author_name}:</p>
           <p>{post.content}</p>
