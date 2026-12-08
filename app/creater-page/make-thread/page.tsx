@@ -7,7 +7,7 @@ import type { User } from '@supabase/supabase-js'
 import { RadioOption } from '@/components/RadioOption'
 import { useRouter } from 'next/navigation'
 
-type KisonArgItem = {
+export type KisonArgItem = {
   id: number
   title: string
 }
@@ -167,8 +167,8 @@ export default function MakeThreadPage() {
   }
 
   return (
-    <main className='space-y-6'>
-      <h1>新しいスレッドを立てる</h1>
+    <main className='space-y-6 p-3'>
+      <h1 className='text-2xl'>新しいスレッドを立てる</h1>
       <section>
         <RadioOption
           name="newOrKison"
@@ -183,7 +183,7 @@ export default function MakeThreadPage() {
             checked={"kison" === selected}
             onChange={newOrKison}
             label="既存のARGにスレッドを追加する"
-          />
+        />
 
         {selected==="kison"?
           (
@@ -198,6 +198,7 @@ export default function MakeThreadPage() {
                       name="args"
                       value={selectedArgId}
                       onChange={(e) => setSelectedArgId(e.target.value)}
+                      className='border-2'
                     >
                       {kisonArg.map((arg) => (
                         <option key={arg.id} value={arg.id}>
